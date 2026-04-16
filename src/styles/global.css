@@ -1,0 +1,581 @@
+/* ========================================
+   3D Aviation Globe - Main Styles
+   ======================================== */
+
+/* CSS Variables - Design System */
+:root {
+  /* Primary Colors - Aviation Blue */
+  --color-primary: #0066FF;
+  --color-primary-light: #3385FF;
+  --color-primary-dark: #0052CC;
+
+  /* Secondary Colors - Tech Cyan */
+  --color-secondary: #00D4FF;
+  --color-secondary-light: #33DDFF;
+  --color-secondary-dark: #00A8CC;
+
+  /* Accent Colors - Energy Orange */
+  --color-accent: #FF6B35;
+  --color-accent-light: #FF8F66;
+  --color-accent-dark: #CC5529;
+
+  /* Background Colors - Dark Theme */
+  --color-bg-dark: #0A0E17;
+  --color-bg-medium: #141B2D;
+  --color-bg-light: #1E2A45;
+  --color-bg-card: #1A2332;
+
+  /* Text Colors */
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #B8C5D6;
+  --color-text-muted: #6B7C93;
+
+  /* Status Colors */
+  --color-success: #00E676;
+  --color-warning: #FFB300;
+  --color-error: #FF5252;
+  --color-info: #2196F3;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+
+  /* Fonts */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  --font-mono: 'SF Mono', Monaco, Inconsolata, 'Roboto Mono', 'Source Code Pro', monospace;
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* Main App Layout */
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--color-bg-dark);
+}
+
+/* Globe Container */
+.globe-container {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  height: 100vh;
+}
+
+.globe-container > div,
+.globe-container > canvas,
+.resium-container {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+}
+
+/* Hide Cesium Credit Bar */
+.globe-container .cesium-credit-logoContainer,
+.globe-container .cesium-credit-textContainer,
+.globe-container .cesium-credit-footer,
+.globe-container .cesium-credit,
+.globe-container [class*="cesium-credit"],
+.globe-container iframe[src*="cesium"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+  position: absolute !important;
+  left: -9999px !important;
+}
+
+/* Sidebar Container */
+.sidebar-container {
+  width: 420px;
+  min-width: 420px;
+  background: var(--color-bg-medium);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================================
+   Sidebar Styles
+   ======================================== */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.sidebar__header {
+  padding: var(--spacing-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--color-bg-card);
+}
+
+.sidebar__tabs {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.sidebar__tab {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sidebar__tab:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-primary);
+  color: var(--color-text-primary);
+}
+
+.sidebar__tab--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.sidebar__content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-md);
+}
+
+/* ========================================
+   Loading and Error States
+   ======================================== */
+
+.loading,
+.error {
+  padding: var(--spacing-xl);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.error {
+  color: var(--color-error);
+  background: rgba(255, 82, 82, 0.1);
+  border-radius: var(--radius-md);
+  margin: var(--spacing-md);
+}
+
+/* ========================================
+   Flight List Styles
+   ======================================== */
+
+.flight-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.flight-list h2 {
+  font-size: 18px;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.flight-list__count {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-md);
+}
+
+.flight-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* ========================================
+   Flight Card Styles
+   ======================================== */
+
+.flight-card {
+  background: var(--color-bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.flight-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.flight-card--selected {
+  border-color: var(--color-primary);
+  background: rgba(0, 102, 255, 0.1);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.flight-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.flight-card__callsign {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+}
+
+.flight-card__status {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.flight-card__route {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.flight-card__airport {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.flight-card__code {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--color-secondary);
+  font-family: var(--font-mono);
+}
+
+.flight-card__time {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.flight-card__arrow {
+  font-size: 18px;
+  color: var(--color-primary);
+}
+
+.flight-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.flight-card__aircraft {
+  font-style: italic;
+}
+
+/* ========================================
+   Airport List Styles
+   ======================================== */
+
+.airport-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.airport-list h2 {
+  font-size: 18px;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.airport-list__count {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-md);
+}
+
+.airport-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* ========================================
+   Airport Card Styles
+   ======================================== */
+
+.airport-card {
+  background: var(--color-bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.airport-card:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.airport-card--selected {
+  border-color: var(--color-accent);
+  background: rgba(255, 107, 53, 0.1);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+.airport-card__code {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--color-accent);
+  min-width: 60px;
+  font-family: var(--font-mono);
+}
+
+.airport-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.airport-card__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.airport-card__location {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.airport-card__altitude {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+/* ========================================
+   Stats Overview
+   ======================================== */
+
+.stats-overview {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.stat-card {
+  background: var(--color-bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  text-align: center;
+}
+
+.stat-card--airports {
+  border-color: var(--color-accent);
+}
+
+.stat-card__value {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.stat-card--airports .stat-card__value {
+  color: var(--color-accent);
+}
+
+.stat-card__label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ========================================
+   Stats Panel
+   ======================================== */
+
+.stats-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.stats-section h3 {
+  font-size: 16px;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.stat-item {
+  background: var(--color-bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.stat-label {
+  display: block;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+/* ========================================
+   Scrollbar Styling
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 1024px) {
+  .sidebar-container {
+    width: 360px;
+    min-width: 360px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .globe-container {
+    height: 50vh;
+    min-height: 300px;
+  }
+
+  .sidebar-container {
+    width: 100%;
+    min-width: 100%;
+    height: 50vh;
+  }
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.flight-card,
+.airport-card,
+.stat-card {
+  animation: fadeIn 0.3s ease;
+}

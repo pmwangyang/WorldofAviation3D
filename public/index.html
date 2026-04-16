@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本地瓦片预览</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        .info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .cmd {
+            background: #333;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        code {
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🗺️ 本地瓦片服务器已启动</h1>
+    
+    <div class="info">
+        <h3>📍 访问地址</h3>
+        <div class="cmd">http://localhost:8080</div>
+        
+        <h3>🗂️ 瓦片目录</h3>
+        <div class="cmd">public/tiles</div>
+        
+        <h3>📐 瓦片URL格式</h3>
+        <div class="cmd">http://localhost:8080/{z}/{x}/{y}.png</div>
+    </div>
+    
+    <div class="info">
+        <h3>🔧 使用说明</h3>
+        <ol>
+            <li>下载瓦片：<code>python scripts/simple_download.py</code></li>
+            <li>启动服务器：<code>python scripts/local_server.py</code></li>
+            <li>更新应用配置使用本地瓦片</li>
+        </ol>
+    </div>
+    
+    <div class="info">
+        <h3>📊 下载统计</h3>
+        <ul>
+            <li>缩放级别：3-8</li>
+            <li>区域：中国全境</li>
+            <li>预估瓦片数：~1,000</li>
+            <li>预估大小：~15 MB</li>
+        </ul>
+    </div>
+</body>
+</html>
